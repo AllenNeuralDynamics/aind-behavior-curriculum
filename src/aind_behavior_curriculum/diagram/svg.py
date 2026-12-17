@@ -211,9 +211,11 @@ def _card(stage: StageView, view: CurriculumView) -> tuple[float, float, str]:
     parts.append(f'<text class="name" x="{PAD}" y="{y}">{escape(_fit(stage.name, width - 2 * PAD, "name"))}</text>')
     y += 4
 
-    for cls, text in _card_lines(stage, view, has_graph=inner is not None):
+    for cls, text, full in _card_lines(stage, view, has_graph=inner is not None):
         y += LINE
-        parts.append(f'<text class="{cls}" x="{PAD}" y="{y}">{escape(_fit(text, width - 2 * PAD, "line"))}</text>')
+        shown = _fit(text, width - 2 * PAD, "line")
+        tooltip = f"<title>{escape(full)}</title>" if full and shown != text else ""
+        parts.append(f'<text class="{cls}" x="{PAD}" y="{y}">{tooltip}{escape(shown)}</text>')
 
     if inner:
         y += 8
@@ -226,30 +228,30 @@ def _card(stage: StageView, view: CurriculumView) -> tuple[float, float, str]:
     return width, height, "".join(background + parts)
 
 
-def _card_lines(stage: StageView, view: CurriculumView, has_graph: bool) -> list[tuple[str, str]]:
-    """The text rows of a card, as (css class, text)."""
-    lines: list[tuple[str, str]] = []
+def _card_lines(stage: StageView, view: CurriculumView, has_graph: bool) -> list[tuple[str, str, str | None]]:
+    """The text rows of a card, as (css class, text, full text shown as a tooltip if the row is truncated)."""
+    lines: list[tuple[str, str, str | None]] = []
     if view.shared_task is None:
         version = f" v{stage.task_version}" if stage.task_version else ""
-        lines.append(("line", f"{stage.task}{version}"))
+        lines.append(("line", f"{stage.task}{version}", None))
 
     if stage.policies and not has_graph:
-        names = [("▶ " if p.is_start else "") + short_name(p.rule) for p in stage.policies]
-        count = len(names)
-        lines.append(("line", f"{count} {'policy' if count == 1 else 'policies'}: " + " · ".join(names)))
+        count = len(stage.policies)
+        lines.append(("line", f"{count} {'policy' if count == 1 else 'policies'}", None))
+        lines += [("line", ("▶ " if p.is_start else "  ") + short_name(p.rule), p.rule) for p in stage.policies]
     elif not stage.policies:
-        lines.append(("faint", "no policies"))
+        lines.append(("faint", "no policies", None))
 
     if stage.parameters_preview is not None:
-        lines += [("mono", f"{k} = {json.dumps(v)}") for k, v in stage.parameters_preview.items()]
+        lines += [("mono", f"{k} = {json.dumps(v)}", None) for k, v in stage.parameters_preview.items()]
     elif stage.parent is None:
-        lines.append(("line", f"{stage.n_parameters} parameters"))
+        lines.append(("line", f"{stage.n_parameters} parameters", None))
     else:
         parent = view.stage(stage.parent).name
         if stage.n_changed:
-            lines.append(("changed", f"Δ {stage.n_changed} parameters vs {parent}"))
+            lines.append(("changed", f"Δ {stage.n_changed} parameters vs {parent}", None))
         else:
-            lines.append(("faint", f"same parameters as {parent}"))
+            lines.append(("faint", f"same parameters as {parent}", None))
     return lines
 
 

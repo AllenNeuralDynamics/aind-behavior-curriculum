@@ -1,6 +1,7 @@
 """Curriculum diagram tests: view, layout, renderers, export_diagram and the CLI."""
 
 import json
+import re
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -247,3 +248,45 @@ def test_cli_errors(tmp_path: Path, capsys):
     assert main(["diagram", "example_project.curriculum:construct_curriculum", "-f", "png"]) == 1
     assert main(["diagram", "json:dumps", "-o", str(tmp_path)]) == 1  # not a Curriculum
     assert "error" in capsys.readouterr().err
+
+
+# ---- stage cards: one line per policy ---------------------------------------------------
+
+LONG_POLICIES = [f"pkg.policies.learn_to_run_{i}" for i in range(4)]
+
+
+def with_policies(rules: list[str]) -> dict:
+    """A synthetic curriculum whose first stage has these policies (the first one a start policy)."""
+    data = serialized([("a", {"x": 1}), ("b", {"x": 2})], {0: [1]})
+    stage = data["graph"]["nodes"]["0"]
+    stage["graph"] = {"nodes": {str(i): rule for i, rule in enumerate(rules)}, "graph": {}}
+    stage["start_policies"] = rules[:1]
+    return data
+
+
+def test_card_lists_every_policy_on_its_own_line():
+    long_names = [r.rsplit(".", 1)[-1] for r in LONG_POLICIES]
+    svg = render_svg(CurriculumView.from_dict(with_policies(LONG_POLICIES)))
+    texts = ["".join(e.itertext()) for e in ElementTree.fromstring(svg).iter("{http://www.w3.org/2000/svg}text")]
+    for name in long_names:
+        assert any(name in t for t in texts), name
+    assert "▶ " + long_names[0] in texts
+    assert "4 policies" in texts
+
+
+def test_card_grows_with_policy_count():
+    def card_height(n: int) -> float:
+        view = CurriculumView.from_dict(with_policies([f"p.r{i}" for i in range(n)]))
+        svg = ElementTree.fromstring(render_svg(view))
+        return max(
+            float(r.get("height")) for r in svg.iter("{http://www.w3.org/2000/svg}rect") if "card" in r.get("class", "")
+        )
+
+    assert card_height(5) > card_height(1)
+
+
+def test_overlong_policy_name_is_truncated_with_full_name_tooltip():
+    rule = "pkg.policies." + "x" * 80
+    svg = render_svg(CurriculumView.from_dict(with_policies([rule])))
+    assert "…" in svg
+    assert re.search(rf"<text[^>]*><title>{re.escape(rule)}</title>[^<]*…", svg)
