@@ -74,38 +74,36 @@ jobs:
       - name: Build docs
         run: uv run --only-group docs --with . zensical build --clean
 
-  prepare-release:
-    name: Set version from release tag
+  # The version is never committed: setuptools-scm reads it from the release tag at build time,
+  # so releasing works with a protected main branch.
+  build-release:
+    name: Build release distributions
     runs-on: ubuntu-latest
     needs: [tests, docs-check]
     if: github.event_name == 'release' && github.event.action == 'published'
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-          ref: main
 
       - uses: astral-sh/setup-uv@v10.3.3
         with:
           enable-cache: true
 
-      - name: Extract version from tag
-        id: get_version
+      - name: Build
+        env:
+          SETUPTOOLS_SCM_PRETEND_VERSION: ${{ github.event.release.tag_name }}
+        run: uv build
+
+      - name: Check the release tag set the version
         shell: bash
-        run: echo "version=${TAG_NAME#v}" >> "$GITHUB_OUTPUT"
         env:
           TAG_NAME: ${{ github.event.release.tag_name }}
-
-      - name: Validate version format
-        run: uv version ${{ steps.get_version.outputs.version }} --dry-run
-
-      - name: Set version
-        run: uv version ${{ steps.get_version.outputs.version }}
-
-      - name: Build
-        run: uv build
+        run: |
+          ls -1 dist/
+          version="${TAG_NAME#v}"
+          if ! ls dist/*-"$version"-py3-none-any.whl > /dev/null 2>&1; then
+            echo "::error::Expected a wheel for version $version. Is '$TAG_NAME' a valid version tag?"
+            exit 1
+          fi
 
       - name: Upload distributions
         uses: actions/upload-artifact@v7
@@ -114,24 +112,10 @@ jobs:
           path: dist/
           retention-days: 1
 
-      - name: Commit version bump and move the release tag
-        shell: bash
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add pyproject.toml uv.lock
-          git diff --cached --quiet && echo "No changes to commit" && exit 0
-          git commit -m "Set version ${{ steps.get_version.outputs.version }} [skip ci]"
-          git push origin main
-          git tag -fa "$TAG_NAME" -m "$TAG_NAME"
-          git push origin "$TAG_NAME" --force
-        env:
-          TAG_NAME: ${{ github.event.release.tag_name }}
-
   publish-to-pypi:
     name: Publish to PyPI
     runs-on: ubuntu-latest
-    needs: prepare-release
+    needs: build-release
     permissions:
       contents: write
     steps:
@@ -153,12 +137,12 @@ jobs:
   deploy-docs:
     name: Deploy documentation to GitHub Pages
     runs-on: ubuntu-latest
-    needs: [tests, docs-check, prepare-release]
-    # Runs on stable releases (after prepare-release) and on manual dispatch
-    # (prepare-release is skipped there, so the release steps never run).
+    needs: [tests, docs-check, build-release]
+    # Runs on stable releases (after build-release) and on manual dispatch
+    # (build-release is skipped there, so the release steps never run).
     if: >-
       !cancelled() && needs.tests.result == 'success' && needs.docs-check.result == 'success' && (
-        (github.event_name == 'release' && !github.event.release.prerelease && needs.prepare-release.result == 'success')
+        (github.event_name == 'release' && !github.event.release.prerelease && needs.build-release.result == 'success')
         || github.event_name == 'workflow_dispatch'
       )
     permissions:
@@ -170,8 +154,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event_name == 'release' && 'main' || github.ref }}
 
       - uses: astral-sh/setup-uv@v10.3.3
         with:

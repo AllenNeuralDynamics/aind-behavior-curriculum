@@ -9,7 +9,6 @@ resolution-markers = [
 
 [[package]]
 name = "aind-behavior-curriculum"
-version = "0.0.42"
 source = { editable = "." }
 dependencies = [
     { name = "pydantic" },
