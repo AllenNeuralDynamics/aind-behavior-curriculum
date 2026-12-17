@@ -31,7 +31,7 @@ Tracking each mouse's training stage and setting the matching rig parameters by 
 pip install aind-behavior-curriculum
 ```
 
-Requires Python 3.11+. Diagram export additionally needs [Graphviz](https://graphviz.org/).
+Requires Python 3.11+.
 
 ## Quick start
 

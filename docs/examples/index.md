@@ -10,6 +10,8 @@ A curriculum with tasks, metrics, stage transitions and policy graphs. [:materia
 
     ![Example curriculum](../generated/curriculum.svg)
 
+    [:material-open-in-new: Open the interactive explorer](../generated/curriculum.html){ .md-button target="_blank" }
+
 === "Source"
 
     ```python title="examples/example_project/curriculum.py"

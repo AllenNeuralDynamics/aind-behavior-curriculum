@@ -1,7 +1,7 @@
 """Generate documentation assets (diagrams, JSON, schemas) from the example projects.
 
 Outputs go to ``docs/generated`` which is git-ignored and rebuilt in CI before ``zensical build``.
-Requires Graphviz (``dot``) on the PATH. Run from the repository root:
+Run from the repository root:
 
     uv run python docs/generate.py
 """
@@ -21,7 +21,7 @@ from aind_behavior_curriculum.curriculum_utils import export_diagram, export_jso
 
 
 def main() -> None:
-    """Render every example curriculum to SVG, JSON and JSON schema."""
+    """Render every example curriculum to SVG, an HTML explorer, and JSON."""
     OUT.mkdir(parents=True, exist_ok=True)
     curricula = {"curriculum": construct_curriculum()}
     for fn in (
@@ -33,6 +33,7 @@ def main() -> None:
         curricula[fn.__name__.removeprefix("construct_")] = fn()
     for name, curr in curricula.items():
         export_diagram(curr, OUT / f"{name}.svg")
+        export_diagram(curr, OUT / f"{name}.html")
         export_json(curr, path=OUT / f"{name}.json")
     print(f"Generated {len(curricula)} curricula in {OUT}")
 

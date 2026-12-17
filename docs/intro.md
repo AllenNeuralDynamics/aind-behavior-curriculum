@@ -14,10 +14,6 @@
     uv add aind-behavior-curriculum
     ```
 
-!!! note
-
-    Diagram export needs [Graphviz](https://graphviz.org/) installed and on your `PATH`.
-
 ## Your first curriculum
 
 A curriculum is built from a task, a set of metrics and a rule that moves a mouse from one stage to the next.
@@ -62,8 +58,17 @@ Render it to review the graph:
 ```python
 from aind_behavior_curriculum.curriculum_utils import export_diagram
 
-export_diagram(curriculum, "my_curriculum.svg")
+export_diagram(curriculum, "my_curriculum.svg")   # static image, works anywhere
+export_diagram(curriculum, "my_curriculum.html")  # interactive explorer
 ```
+
+Or, from a serialized curriculum, with the `curriculum` command:
+
+```bash
+curriculum diagram my_curriculum.json -f svg,html
+```
+
+See [Diagrams](guides/diagrams.md) for what each output contains.
 
 ## Where to go next
 
