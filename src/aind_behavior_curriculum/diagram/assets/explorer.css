@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif; color: #0b0b0f; background: #f3f5f9; }
+header { display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: #0b0b0f; color: #fff; border-bottom: 3px solid #2f6df6; }
+header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+header .meta { color: #b8bfcc; font-size: 12px; }
+header .spacer { flex: 1; }
+header button { background: #1d2130; color: #fff; border: 1px solid #333a4d; border-radius: 6px; padding: 5px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+header button.on { background: #2f6df6; border-color: #2f6df6; }
+header .download-all { background: #fff; color: #0b0b0f; font-weight: 600; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 520px); gap: 16px; padding: 16px; height: calc(100vh - 56px); }
+.canvas, #panel { background: #fff; border: 1px solid #e5e8ef; border-radius: 12px; overflow: auto; }
+.canvas { padding: 8px; }
+.canvas svg { display: block; margin: 0 auto; }
+#panel { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+#panel h2 { margin: 2px 0 4px; font-size: 18px; }
+.eyebrow { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: #6b7280; }
+#panel .meta { font-size: 12px; color: #4b5563; }
+.faint { color: #9aa3b2; font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 11.5px; padding: 3px 9px; border-radius: 999px; background: #f3f5f9; border: 1px solid #e5e8ef; }
+.chip.start { border-color: #2f6df6; color: #1e4fc2; background: #f5f8ff; }
+.flow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.flow button, .row button { display: flex; align-items: center; gap: 6px; margin: 4px 0; width: 100%; text-align: left; background: #f8f9fc; border: 1px solid #e5e8ef; border-radius: 6px; padding: 5px 8px; font: inherit; font-size: 12px; cursor: pointer; }
+.flow button:hover, .row button:hover { border-color: #2f6df6; }
+.row { display: flex; gap: 8px; }
+.row button { width: auto; }
+.foot { margin-top: auto; padding-top: 8px; border-top: 1px solid #eef0f4; }
+.tabs { display: flex; gap: 4px; align-items: center; border-bottom: 1px solid #e5e8ef; }
+.tabs button { border: 0; background: none; padding: 7px 10px; font: inherit; font-size: 13px; cursor: pointer; color: #6b7280; border-bottom: 2px solid transparent; }
+.tabs button.on { color: #0b0b0f; border-bottom-color: #2f6df6; font-weight: 600; }
+.tabs input { margin-left: auto; font: inherit; font-size: 12px; padding: 4px 8px; border: 1px solid #d9dde6; border-radius: 6px; width: 170px; }
+.body { overflow: auto; min-height: 0; flex: 1; }
+table.diff { border-collapse: collapse; width: 100%; font-size: 11.5px; }
+.diff th { text-align: left; color: #6b7280; font-weight: 500; padding: 4px 6px; border-bottom: 1px solid #e5e8ef; position: sticky; top: 0; background: #fff; }
+.diff td:first-child { width: 50%; }
+.diff td { padding: 3px 6px; border-bottom: 1px solid #f3f4f7; vertical-align: top; }
+.diff code { font-size: 10.5px; word-break: break-all; color: #374151; }
+.diff .old, .diff .new { font-family: Consolas, "IBM Plex Mono", monospace; font-size: 11px; }
+.diff .old { color: #b42318; background: #fef3f2; }
+.diff .new { color: #067647; background: #ecfdf3; }
+.tree, .flat { font: 12px Consolas, "IBM Plex Mono", monospace; }
+.tree summary { cursor: pointer; padding: 1px 0; }
+.tree .kids { padding-left: 16px; border-left: 1px dashed #e5e8ef; margin-left: 4px; }
+.k { color: #7c3aed; } .b { color: #9aa3b2; }
+.v.number { color: #b54708; } .v.string { color: #067647; } .v.boolean { color: #1e4fc2; }
+.leaf { padding: 1px 0; }
+.raw { font: 11px Consolas, monospace; background: #f8f9fc; padding: 10px; border-radius: 8px; margin: 0; }
+dl { display: grid; grid-template-columns: 80px 1fr; gap: 6px 10px; font-size: 13px; margin: 0; }
+dt { color: #6b7280; } dd { margin: 0; word-break: break-all; }
+.empty { color: #6b7280; padding: 30px 10px; text-align: center; }
+.pb { display: inline-block; width: 16px; height: 16px; line-height: 16px; border-radius: 50%; color: #fff; font-size: 9px; font-weight: 700; text-align: center; }
+.pb.p1 { background: #2f6df6; } .pb.p2 { background: #9aa3b2; }

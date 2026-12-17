@@ -1,0 +1,33 @@
+.cv { font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif; }
+.cv text { font-family: inherit; }
+.cv .bg { fill: #ffffff; }
+.cv .title { font-size: 16px; font-weight: 600; fill: #0b0b0f; }
+.cv .meta { font-size: 11px; fill: #6b7280; }
+.cv .download { font-size: 11px; font-weight: 600; fill: #2f6df6; display: none; cursor: pointer; }
+.cv.live .download { display: inline; }
+.cv .card { fill: #ffffff; stroke: #d9dde6; stroke-width: 1; }
+.cv .final .card { fill: #ecfdf3; stroke: #34a26a; stroke-width: 1.2; }
+.cv .start-bar { fill: #2f6df6; }
+.cv .eyebrow { font-size: 9.5px; font-weight: 600; letter-spacing: .06em; fill: #6b7280; }
+.cv .final .eyebrow { fill: #1d7a4b; }
+.cv .name { font-size: 13px; font-weight: 600; fill: #0b0b0f; }
+.cv .line { font-size: 11px; fill: #4b5563; }
+.cv .faint { font-size: 11px; fill: #9aa3b2; }
+.cv .changed { font-size: 11px; font-weight: 600; fill: #a15c07; }
+.cv .mono { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10.5px; fill: #374151; }
+.cv .pill { fill: #ffffff; stroke: #c3c9d5; }
+.cv .pill.start { stroke: #2f6df6; stroke-width: 1.5; }
+.cv .pill-text { font-size: 10.5px; fill: #1f2937; }
+.cv .count { fill: #eef2fb; }
+.cv .count-text { font-size: 9.5px; fill: #374151; }
+.cv .e { fill: none; }
+.cv .e1 { stroke: #2f6df6; stroke-width: 1.6; }
+.cv .e2 { stroke: #9aa3b2; stroke-width: 1.3; stroke-dasharray: 4 3; }
+.cv .hit { fill: none; stroke: transparent; stroke-width: 12; }
+.cv .badge1 { fill: #2f6df6; stroke: #ffffff; stroke-width: 1.5; }
+.cv .badge2 { fill: #9aa3b2; stroke: #ffffff; stroke-width: 1.5; }
+.cv .badge-text { font-size: 9px; font-weight: 700; fill: #ffffff; }
+.cv .rule { font-size: 10px; fill: #6b7280; }
+.cv.live .stage, .cv.live .edge { cursor: pointer; }
+.cv .stage:hover .card, .cv .stage.selected .card { stroke: #2f6df6; stroke-width: 2; }
+.cv .edge:hover .e { stroke-width: 3; }
