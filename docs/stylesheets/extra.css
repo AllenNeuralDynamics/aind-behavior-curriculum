@@ -1,4 +1,4 @@
-/* Graphviz diagrams are rendered on a transparent background: keep them readable in dark mode. */
+/* Curriculum diagrams have a white background: frame them so they sit well in dark mode. */
 .md-typeset img[src$=".svg"],
 .md-typeset img[src$="diagram.png"] {
   background: #fff;

@@ -52,4 +52,4 @@ pip install aind-behavior-curriculum
 
 !!! note
 
-    Requires Python 3.11+. Diagram export additionally needs [Graphviz](https://graphviz.org/).
+    Requires Python 3.11+.
