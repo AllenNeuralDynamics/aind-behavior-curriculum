@@ -134,3 +134,13 @@ The project uses `pytest` for testing and `coverage` for coverage analysis.
 uv run coverage run -m pytest
 uv run coverage report
 ```
+
+#### Releasing
+
+The package version comes from git tags ([setuptools-scm](https://setuptools-scm.readthedocs.io/)) and is never committed. To release, publish a GitHub release whose tag is the new version, e.g.:
+
+```bash
+gh release create v0.1.0 --target main --generate-notes
+```
+
+CI then builds the package with that version, publishes it to PyPI, attaches it to the release and, for stable releases, deploys the docs.

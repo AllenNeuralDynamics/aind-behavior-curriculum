@@ -1,6 +1,6 @@
 [build-system]
-requires = ["uv_build>=0.8.22"]
-build-backend = "uv_build"
+requires = ["setuptools>=77", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "aind-behavior-curriculum"
@@ -13,7 +13,8 @@ authors = [
     { name = "Bruno Cruz", email = "bruno.cruz@alleninstitute.org" },
 ]
 
-version = "0.0.42"
+# The version comes from the git tag (setuptools-scm); releases set it from the GitHub release tag.
+dynamic = ["version"]
 classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -37,8 +38,10 @@ Changelog = "https://github.com/AllenNeuralDynamics/aind-behavior-curriculum/rel
 dev = ["ruff", "codespell", "coverage", "interrogate", "pytest", "pytest-cov", "pyright"]
 docs = ["zensical", "mkdocstrings[python]"]
 
-[tool.uv.build-backend]
-module-name = "aind_behavior_curriculum"
+[tool.setuptools_scm]
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 
 [tool.ruff]
