@@ -1,10 +1,10 @@
-"""The `curriculum` command.
+"""Command line interface, run with `python -m aind_behavior_curriculum`.
 
 Examples:
-    curriculum diagram depletion.json                    # -> ./depletion.svg
-    curriculum diagram schema/*.json -o docs/curricula/  # one SVG per file
-    curriculum diagram depletion.json -f svg,html,json -l vertical
-    curriculum diagram my_pkg.curriculum:CURRICULUM      # a Curriculum (or a function returning one)
+    python -m aind_behavior_curriculum diagram depletion.json                    # -> ./depletion.svg
+    python -m aind_behavior_curriculum diagram schema/*.json -o docs/curricula/  # one SVG per file
+    python -m aind_behavior_curriculum diagram depletion.json -f svg,html,json -l vertical
+    python -m aind_behavior_curriculum diagram my_pkg.curriculum:CURRICULUM      # a Curriculum (or a function returning one)
 """
 
 import argparse
@@ -19,8 +19,10 @@ from aind_behavior_curriculum.diagram import FORMAT_BY_SUFFIX, FORMATS, Curricul
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Entry point for the `curriculum` command."""
-    parser = argparse.ArgumentParser(prog="curriculum", description="Tools for aind-behavior-curriculum.")
+    """Entry point for `python -m aind_behavior_curriculum`."""
+    parser = argparse.ArgumentParser(
+        prog="python -m aind_behavior_curriculum", description="Tools for aind-behavior-curriculum."
+    )
     commands = parser.add_subparsers(dest="command", required=True)
 
     diagram = commands.add_parser("diagram", help="Draw curriculum diagrams.")
@@ -34,7 +36,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         for path in draw(args.inputs, Path(args.output), args.format, DiagramOptions(layout=args.layout)):
             print(path)
     except (ValueError, TypeError, OSError, ImportError, AttributeError) as e:
-        print(f"curriculum: error: {e}", file=sys.stderr)
+        print(f"{parser.prog}: error: {e}", file=sys.stderr)
         return 1
     return 0
 
