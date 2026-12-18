@@ -20,7 +20,9 @@ from aind_behavior_curriculum.diagram import FORMAT_BY_SUFFIX, FORMATS, Curricul
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Entry point for `python -m aind_behavior_curriculum`."""
-    parser = argparse.ArgumentParser(prog="python -m aind_behavior_curriculum", description="Tools for aind-behavior-curriculum.")
+    parser = argparse.ArgumentParser(
+        prog="python -m aind_behavior_curriculum", description="Tools for aind-behavior-curriculum."
+    )
     commands = parser.add_subparsers(dest="command", required=True)
 
     diagram = commands.add_parser("diagram", help="Draw curriculum diagrams.")
