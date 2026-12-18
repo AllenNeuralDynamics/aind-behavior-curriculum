@@ -25,9 +25,6 @@ readme = { file = "README.md", content-type = "text/markdown" }
 
 dependencies = ["pydantic > 2.7", "semver >= 3.0"]
 
-[project.scripts]
-curriculum = "aind_behavior_curriculum.cli:main"
-
 [project.urls]
 Documentation = "https://allenneuraldynamics.github.io/aind-behavior-curriculum/"
 Repository = "https://github.com/AllenNeuralDynamics/aind-behavior-curriculum/"

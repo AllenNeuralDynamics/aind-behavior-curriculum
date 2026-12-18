@@ -24,13 +24,13 @@ export_diagram("schema/curriculum.json", "curriculum.svg")  # from a serialized 
 From the command line:
 
 ```bash
-curriculum diagram curriculum.json                    # -> ./curriculum.svg
-curriculum diagram schema/*.json -o docs/curricula/   # one file per curriculum
-curriculum diagram curriculum.json -f svg,html,json -l vertical
-curriculum diagram my_pkg.curriculum:CURRICULUM       # a Curriculum object, or a function returning one
+python -m aind_behavior_curriculum diagram curriculum.json                    # -> ./curriculum.svg
+python -m aind_behavior_curriculum diagram schema/*.json -o docs/curricula/   # one file per curriculum
+python -m aind_behavior_curriculum diagram curriculum.json -f svg,html,json -l vertical
+python -m aind_behavior_curriculum diagram my_pkg.curriculum:CURRICULUM       # a Curriculum object, or a function returning one
 ```
 
-`python -m aind_behavior_curriculum diagram ...` is equivalent. Drawing a JSON file does not require
+Drawing a JSON file does not require
 the package that defined the curriculum to be installed.
 
 ## Reading a diagram

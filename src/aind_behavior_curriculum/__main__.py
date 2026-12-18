@@ -1,4 +1,4 @@
-"""Allows `python -m aind_behavior_curriculum`, equivalent to the `curriculum` command."""
+"""Allows `python -m aind_behavior_curriculum`, runs the command line interface."""
 
 import sys
 

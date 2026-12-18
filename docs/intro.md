@@ -62,10 +62,10 @@ export_diagram(curriculum, "my_curriculum.svg")   # static image, works anywhere
 export_diagram(curriculum, "my_curriculum.html")  # interactive explorer
 ```
 
-Or, from a serialized curriculum, with the `curriculum` command:
+Or, from a serialized curriculum, from the command line:
 
 ```bash
-curriculum diagram my_curriculum.json -f svg,html
+python -m aind_behavior_curriculum diagram my_curriculum.json -f svg,html
 ```
 
 See [Diagrams](guides/diagrams.md) for what each output contains.
